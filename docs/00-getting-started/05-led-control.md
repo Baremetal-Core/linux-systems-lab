@@ -1,3 +1,15 @@
+---
+id: bbb-00-05
+title: Controlling onboard LEDs
+domain: F
+status: ready
+difficulty: beginner
+prerequisites: [bbb-00-02]
+platforms: [bbb]
+validation:
+  bbb: not-tested
+---
+
 # Lesson 05 - Controlling onboard LEDs
 
 ## Overview

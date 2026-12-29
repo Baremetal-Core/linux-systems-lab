@@ -1,0 +1,6 @@
+# Copy to progress/progress.toml (ignored by Git) and list the lesson IDs you
+# have finished. This tracks YOUR learning, not whether a lesson is validated.
+# Run: python scripts/host/curriculum.py next
+completed = [
+  # "foundations-01",
+]

@@ -1,3 +1,15 @@
+---
+id: bbb-00-07
+title: SSH and remote development
+domain: F
+status: ready
+difficulty: intermediate
+prerequisites: [bbb-00-06]
+platforms: [bbb]
+validation:
+  bbb: not-tested
+---
+
 # Lesson 07 - SSH and remote development
 
 ## Overview

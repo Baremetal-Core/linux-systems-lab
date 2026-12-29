@@ -13,3 +13,4 @@ labs/00-getting-started/led-blink/led-blink
 *.ko
 *.log
 .DS_Store
+progress/progress.toml

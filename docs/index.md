@@ -1,30 +1,36 @@
 ---
-description: Learn Embedded Linux on BeagleBone Black, one observable experiment at a time.
+description: A platform-independent, QEMU-first Linux systems lab with a BeagleBone Black platform track.
 ---
 
-# From first boot to your own Linux board
+# Learn Linux systems by observing them
 
-**A hands-on learning lab for BeagleBone Black.** Start with a working Debian
-board, learn what Linux exposes, and progressively take ownership of the
-toolchain, boot process, kernel, drivers, and complete system image.
+**A platform-independent, QEMU-first Linux systems lab.** Learn how a Linux
+system fits together in a safe virtual machine, then take the same ideas to
+native Linux and to embedded hardware such as BeagleBone Black.
 
-[Start Module 00](00-getting-started/index.md){ .md-button .md-button--primary }
+[Start with Foundations](01-foundations/index.md){ .md-button .md-button--primary }
 [Explore the curriculum](roadmap.md){ .md-button }
 
 !!! note "An honest lab notebook"
-    The introductory lessons are implemented. Host-side checks validate the site
-    and code, not physical hardware. Board revision, kernel, image, bootloader,
-    LED names, storage numbering, and network configuration must be observed.
-    Advanced modules are a roadmap, not completed lessons.
+    Every lesson states what has actually been run: documented only, tested on a
+    host, tested in QEMU, or verified on hardware. A VM result never counts as
+    hardware verification. Planned topics are a roadmap, not completed lessons.
 
 ## What you will learn
 
-Understand the boundary between hardware and Linux; identify the active root
-filesystem; use subsystem APIs rather than guess register addresses; build and
-deploy reproducible software; diagnose failures with logs and UART; eventually
-assemble an image and BSP you can explain.
+Understand the boundary between hardware, kernel, and userspace; use subsystem
+interfaces instead of guessing; build and boot software reproducibly; diagnose
+failures with logs; and finally apply it all to a real board.
 
-## Your lab bench
+## Progression
+
+```mermaid
+flowchart LR
+  Q[QEMU virtual lab] --> N[Native Linux host]
+  N --> E[Embedded hardware: BeagleBone Black]
+```
+
+## Platform: BeagleBone Black lab bench
 
 | System | Role |
 | --- | --- |
@@ -47,41 +53,41 @@ flowchart LR
 
 <div class="grid cards" markdown>
 
-- **01 / Bring the board to life**
+- **A / Foundations and virtual lab**
+
+    ---
+
+    Mental model, system calls, QEMU, and a disposable guest.
+
+    [Foundations](01-foundations/index.md)
+
+- **B-D / Boot, kernel, drivers**
+
+    ---
+
+    Planned: boot flow, custom kernels, Device Tree, and drivers.
+
+    [Roadmap](roadmap.md#domains)
+
+- **E / Build systems and images**
+
+    ---
+
+    Planned: Buildroot and Yocto.
+
+    [Roadmap](roadmap.md#status-table)
+
+- **F / BeagleBone Black track**
 
     ---
 
     Hardware, boot media, LEDs, Ethernet, SSH, and a recovery path.
 
-    [Getting started](00-getting-started/index.md)
-
-- **02 / Understand the running system**
-
-    ---
-
-    Processes, permissions, peripherals, toolchains, and remote debugging.
-
-    [Foundation roadmap](roadmap.md#phase-a-system-foundations)
-
-- **03 / Own the boot and kernel**
-
-    ---
-
-    U-Boot, Device Tree, Kbuild, modules, and drivers.
-
-    [Kernel roadmap](roadmap.md#phase-b-boot-and-kernel)
-
-- **04 / Build a complete product image**
-
-    ---
-
-    Buildroot, Yocto, a custom BSP, and measured system performance.
-
-    [Integration roadmap](roadmap.md#phase-c-system-integration)
+    [BBB getting started](00-getting-started/index.md)
 
 </div>
 
-## Quick start
+## Quick start: BeagleBone Black track
 
 1. Gather the [prerequisites](prerequisites.md), including a safe power supply and
    a recovery console.

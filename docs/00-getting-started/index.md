@@ -1,4 +1,7 @@
-# Module 00 - Getting started
+# BeagleBone Black platform track - Getting started
+
+This is the first embedded-hardware track of the Linux Systems Lab. The
+platform-independent [Foundations](../01-foundations/index.md) need no board.
 
 Build confidence in a running BBB before replacing its operating system or
 writing a driver. Finish with a documented hardware inventory, a reproducible

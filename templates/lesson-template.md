@@ -1,3 +1,17 @@
+---
+id: area-NN                # unique, lowercase, e.g. foundations-03
+title: Lesson title
+domain: A                  # A-G, defined in curriculum/planned.toml
+status: draft              # planned | draft | ready | needs-revision | deprecated
+difficulty: beginner       # beginner | intermediate | advanced
+prerequisites: []          # lesson or planned-topic ids, e.g. [foundations-01]
+platforms: [host]          # host | qemu-x86_64 | qemu-arm64 | bbb
+validation:                # one entry per platform
+  host: not-tested         # not-applicable | not-tested | passed | failed | blocked
+# evidence:                # REQUIRED for every platform marked `passed`
+#   host: "2026-01-01, kernel 6.x, x86_64; commands and results in Lab Status"
+---
+
 # Lesson NN - Title
 
 ## Overview
@@ -20,11 +34,25 @@ an authoritative diagram link where useful.
 
 ## Hands-on Lab
 
+!!! question "Predict"
+    Before running the next step, write down what you expect to see and why.
+    Record the observation afterwards in an expected-versus-observed table.
+
 1. Discover the actual device or configuration before modifying it.
 2. Execute the smallest experiment. Include source from `labs/` using snippets.
 3. Restore changed state where practical.
 
+!!! success "Checkpoint"
+    State one observable fact that proves the step worked. If it is absent,
+    stop and troubleshoot before continuing.
+
 Mark destructive operations prominently. Do not invent command output.
+
+### Break it
+
+Introduce one safe, reversible fault (for example a wrong kernel parameter in a
+disposable VM) and predict the symptom before observing it. Never "break"
+hardware, storage, or a shared network. Give the restore step.
 
 ## How It Works
 
@@ -51,6 +79,10 @@ Number each exercise and put its answer in a collapsed block:
 
 Keep lessons concise: prefer commands, tables, and short notes over prose.
 
+!!! quote "Reflect"
+    One or two questions that connect this lesson to the system model: which
+    layer did this exercise touch, and what did it not tell you?
+
 ## Key Takeaways
 
 Summarize concepts demonstrated by the experiment.
@@ -61,8 +93,13 @@ Link authoritative sources and note software-version dependencies.
 
 ## Lab Status
 
-**Documented but not tested.** Change this only with actual evidence:
+**Documented but not tested.** Change this only with actual evidence, and keep
+the front matter `validation`/`evidence` fields in step with this section:
 
-- Validated in a development environment: name host checks and their results.
-- Verified on physical BBB hardware: record date, revision, image/checksum,
+- Validated on the development host: name the commands, kernel, architecture,
+  and results.
+- Validated in QEMU: record the QEMU version, accelerator (KVM or TCG), guest
+  kernel and image checksums, command line, and results. A VM does not validate
+  physical hardware behavior.
+- Verified on physical hardware: record date, board revision, image/checksum,
   kernel, bootloader where relevant, commands, results, and limitations.

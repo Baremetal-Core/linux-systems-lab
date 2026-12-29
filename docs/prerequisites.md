@@ -1,6 +1,18 @@
 # Prerequisites and lab conventions
 
-## Hardware checklist
+## All lessons: host requirements
+
+- A Linux host (or WSL2) with a shell, Git, and Python 3.11 or newer.
+- For the [Foundations](01-foundations/index.md): `strace` and, from Lesson 05,
+  QEMU. No board or special hardware is needed.
+- Never run a lab as root to bypass a permission error; ask what the error means.
+
+Everything under **Platform: BeagleBone Black** applies only to the BBB track
+(`00-getting-started`). Foundations lessons do not need it.
+
+## Platform: BeagleBone Black
+
+### Hardware checklist
 
 - BeagleBone Black; record its printed revision and compare it to the
   [official hardware documentation](https://docs.beagleboard.org/boards/beaglebone/black/index.html).
@@ -19,7 +31,7 @@
     disconnected for the introductory labs. Wire UART with power removed; do
     not connect the adapter's power wire. Consult the exact header diagram.
 
-## Host tools
+### Host tools
 
 Ubuntu hosts need Git, OpenSSH client, rsync, image verification tools, and a
 serial terminal such as picocom. Install only missing tools with the host's
@@ -43,7 +55,7 @@ If Ubuntu reports missing `ensurepip`, install the matching `python3-venv`
 package before recreating the environment. Do not install course packages into
 system Python. A rendered static website needs no Python on the reader's device.
 
-## Command locations
+### Command locations
 
 Each lesson labels **Host** or **BBB** commands. Replace example addresses,
 usernames, connection names, and device paths with observed values. A variable
@@ -54,7 +66,7 @@ SSH requires a reachable board address and an existing account. Obtain initial
 credentials or account-creation instructions from the **selected image's release
 notes**, not from an assumed default password.
 
-## Keep a board inventory
+### Keep a board inventory
 
 Record privately: date, printed revision, image URL/checksum, `/etc/os-release`,
 `uname -a`, `findmnt /`, `lsblk`, observed LED names/triggers, networking manager,
@@ -71,7 +83,12 @@ unredacted logs unnecessarily.
 | --- | --- |
 | Documented but not tested | Instructions/references exist; target steps were not executed |
 | Validated in a development environment | Named host checks or fixture tests ran; no claim about a physical LED |
-| Verified on physical BBB hardware | Actual board/image/kernel and execution evidence are recorded |
+| Validated in QEMU | Run in a VM with recorded QEMU version, accelerator, and image identities; no claim about real hardware |
+| Verified on physical hardware | Actual board/image/kernel and execution evidence are recorded |
+
+Each lesson's front matter also records a per-platform `validation` value
+(`not-applicable`, `not-tested`, `passed`, `failed`, `blocked`); `passed`
+requires an `evidence` entry.
 
 Every lesson carries a status. The [contribution guide](contributing.md) explains
 how to improve that status without overstating evidence.

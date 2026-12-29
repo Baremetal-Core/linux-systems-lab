@@ -1,184 +1,92 @@
 # Curriculum roadmap
 
-Module 00 is implemented; all other modules below are **planned**. These are
-scoped milestones, not ready-to-run advanced labs. A milestone is complete only
-when its source, explanation, expected results, recovery procedures, and evidence
-are present.
+The lab progresses from **virtual platforms (QEMU)** to **native Linux**
+to **embedded hardware** such as BeagleBone Black. Only lessons marked `draft` or
+`ready` below exist; everything marked **planned** is a scoped idea, not an
+implemented or tested lab.
 
-Module 00 also includes an optional, documented
-[manual microSD assembly lesson](00-getting-started/08-manual-microsd.md).
-It uses a pinned Buildroot artifact set; it is not the planned Module 08
-Buildroot course or a physically verified boot.
+## Domains
+
+| Domain | Focus |
+| --- | --- |
+| A | Foundations and virtual lab |
+| B | Boot process |
+| C | Kernel |
+| D | Device Tree and drivers |
+| E | Build systems and images (Buildroot, Yocto) |
+| F | Embedded platform tracks (BeagleBone Black today) |
+| G | Debugging, performance, and production |
 
 ```mermaid
 flowchart TD
-  M00[00 Getting started] --> M01[01 Linux fundamentals]
-  M01 --> M02[02 GPIO and peripherals]
-  M01 --> M03[03 Cross-compilation]
-  M03 --> M04[04 Boot process]
-  M04 --> M05[05 Device Tree]
-  M03 --> M06[06 Kernel development]
-  M05 --> M07[07 Drivers]
-  M06 --> M07
-  M02 --> M07
-  M04 --> M08[08 Buildroot]
-  M06 --> M08
-  M08 --> M09[09 Yocto]
-  M07 --> M10[10 BSP development]
-  M09 --> M10
-  M10 --> M11[11 Debugging and profiling]
+  A[A Foundations and QEMU] --> B[B Boot process]
+  A --> C[C Kernel]
+  B --> C
+  C --> D[D Device Tree and drivers]
+  C --> E[E Build systems and images]
+  B --> F[F Embedded platform tracks]
+  D --> F
+  E --> F
+  C --> G[G Debugging and performance]
 ```
 
-Debugging is practiced throughout; Module 11 consolidates measurement skills.
-The arrows are learning dependencies, not a claim that Buildroot depends on
-Yocto or that userspace work requires kernel drivers.
+Arrows are learning dependencies. The BeagleBone Black track (domain F) already
+has eight lessons that predate the QEMU-first foundations and do not require them.
 
-## Phase A - System foundations
+## Status table
 
-### Module 01 - Linux fundamentals
+Generated from lesson front matter and `curriculum/planned.toml` by
+`python scripts/host/curriculum.py roadmap --write`; do not edit by hand.
+Validation is per platform: `not-applicable`, `not-tested`, `passed` (with
+recorded evidence), `failed`, or `blocked`.
 
-**Planned / foundational. Prerequisite: Module 00.**
+<!-- BEGIN GENERATED: lesson-status -->
+| ID | Topic | Domain | Level | Status | Validation |
+| --- | --- | --- | --- | --- | --- |
+| `foundations-01` | [Introduction to Linux systems engineering](01-foundations/01-intro-linux-systems.md) | A | beginner | draft | host: not-applicable |
+| `foundations-02` | [Anatomy of a Linux computing system](01-foundations/02-anatomy-of-a-linux-system.md) | A | beginner | draft | host: not-tested |
+| `foundations-03` | [Hardware, kernel, and userspace boundaries](01-foundations/03-boundaries-syscalls.md) | A | beginner | draft | host: passed |
+| `foundations-04` | [Introduction to QEMU and virtual platforms](01-foundations/04-intro-qemu.md) | A | beginner | draft | host: not-applicable; qemu-x86_64: not-applicable |
+| `foundations-05` | [Setting up the experimentation environment](01-foundations/05-experimentation-environment.md) | A | beginner | draft | host: passed; qemu-x86_64: not-tested |
+| `foundations-06` | [Exploring a running Linux system](01-foundations/06-exploring-running-system.md) | A | beginner | draft | host: not-tested; qemu-x86_64: not-tested |
+| `bbb-00-01` | [Understanding BeagleBone Black](00-getting-started/01-board-overview.md) | F | beginner | ready | bbb: not-tested |
+| `bbb-00-02` | [First boot from existing eMMC](00-getting-started/02-first-boot.md) | F | beginner | ready | bbb: not-tested |
+| `bbb-00-03` | [Booting Linux from microSD](00-getting-started/03-microsd-boot.md) | F | intermediate | ready | bbb: not-tested |
+| `bbb-00-04` | [Installing Linux into eMMC](00-getting-started/04-flash-emmc.md) | F | intermediate | ready | bbb: not-tested |
+| `bbb-00-05` | [Controlling onboard LEDs](00-getting-started/05-led-control.md) | F | beginner | ready | bbb: not-tested |
+| `bbb-00-06` | [Ethernet configuration](00-getting-started/06-ethernet-setup.md) | F | intermediate | ready | bbb: not-tested |
+| `bbb-00-07` | [SSH and remote development](00-getting-started/07-ssh-remote-development.md) | F | intermediate | ready | bbb: not-tested |
+| `bbb-00-08` | [Manually assembling a microSD card](00-getting-started/08-manual-microsd.md) | F | advanced | ready | bbb: not-tested |
+| `boot-01` | Linux boot process on QEMU | B | intermediate | planned | - |
+| `kernel-01` | Build and boot a custom kernel in QEMU | C | intermediate | planned | - |
+| `kernel-02` | Kernel modules and Kbuild | C | advanced | planned | - |
+| `drivers-01` | Device Tree and platform drivers (QEMU ARM64) | D | advanced | planned | - |
+| `build-01` | Buildroot: a minimal image for QEMU | E | intermediate | planned | - |
+| `build-02` | Yocto Project fundamentals | E | advanced | planned | - |
+| `bbb-01` | BeagleBone Black: GPIO and peripherals | F | intermediate | planned | - |
+| `bbb-02` | BeagleBone Black: boot chain with U-Boot | F | advanced | planned | - |
+| `debug-01` | Debugging the kernel with GDB and QEMU | G | advanced | planned | - |
+| `debug-02` | Tracing and profiling with perf and ftrace | G | advanced | planned | - |
+<!-- END GENERATED: lesson-status -->
 
-Explore processes/threads with `ps` and `/proc`; filesystem layout and mounts;
-ownership, groups, permissions; sysfs versus procfs; systemd units and journals;
-the Linux device model; virtual memory and page cache; network addressing,
-routes, and sockets.
+## How the pieces fit
 
-**Milestone:** diagnose a failing service, explain a mount and device node, and
-identify a permissions failure without using blanket root access.
+- **Foundations (A)** are platform-independent and QEMU-first. Software behavior
+  is learned in a disposable VM.
+- **BeagleBone Black (F)** is one hardware platform. Its lessons are
+  hardware-specific and carry their own safety rules (storage, power, wiring).
+- A QEMU result never promotes a BBB lesson's validation status.
 
-### Module 02 - GPIO and peripherals
+## Reference starting points
 
-**Planned / intermediate. Prerequisite: Module 01.**
-
-Use the GPIO character device API and version-aware libgpiod tools rather than
-start with deprecated GPIO sysfs. Learn pinmux and line ownership before output
-control; input edges/interrupts; PWM; I2C addressing and safe probing; SPI modes
-and chip selects; UART framing; ADC voltage limits; and a PRU introduction.
-
-**Milestone:** wire one safe peripheral, document pin ownership and electrical
-limits, and observe a userspace signal. Do not drive pins shared with eMMC.
-
-### Module 03 - Cross-compilation
-
-**Planned / intermediate. Prerequisite: Module 01.**
-
-Separate host/target architectures; select ARM toolchains and sysroots; compare
-static/dynamic linking; use Make and CMake; inspect ELF class, ABI, interpreter,
-and dependencies; deploy remotely; debug with GDB/gdbserver.
-
-**Milestone:** cross-build a small application on Ubuntu and explain why it runs
-on the target but not natively on an x86 host. Match target libc and ABI.
-
-## Phase B - Boot and kernel
-
-### Module 04 - Linux boot process
-
-**Planned / intermediate. Prerequisites: Modules 00 and 03.**
-
-Trace ROM, SPL/MLO where applicable, U-Boot and its configuration, kernel loading,
-Device Tree handoff, initramfs, root filesystem mount, PID 1, kernel command line,
-and UART logs. Distinguish the media supplying each boot stage.
-
-**Milestone:** annotate a real boot log and recover from one reversible boot
-configuration error using known-good microSD.
-
-### Module 05 - Device Tree
-
-**Planned / intermediate. Prerequisites: Modules 02 and 04.**
-
-Read DTS/DTSI, compile DTBs, follow bindings, describe pin control and GPIO,
-inspect overlays and image-specific loading, and explain platform-device matching.
-Use kernel bindings rather than invent properties.
-
-**Milestone:** compile and validate a minimal change, show the runtime node,
-and prove the intended driver owns the device.
-
-### Module 06 - Linux kernel development
-
-**Planned / advanced. Prerequisites: Modules 03 and 04.**
-
-Explore source structure, Kconfig, reproducible configuration, kernel
-cross-compilation, modules and Kbuild, module load/unload, kernel logs, and basic
-debugging. Match modules to the target kernel build and preserve a recovery image.
-
-**Milestone:** boot a recorded kernel build and load/unload a small module with
-known source/configuration, not just a version string.
-
-### Module 07 - Device drivers
-
-**Planned / advanced. Prerequisites: Modules 02, 05, and 06.**
-
-Progress through a hello-world module, character device, device nodes/udev,
-platform driver, Device Tree matching, GPIO consumer, interrupts, I2C client,
-SPI client, concurrency/synchronization, and device memory/MMIO. Introduce cleanup
-and error paths with every allocation or registration.
-
-**Milestone:** bind a small hardware-backed driver, exercise its interface,
-and unload it cleanly. Explain when LED, GPIO, I2C, or other existing userspace
-interfaces make a new kernel driver unnecessary.
-
-## Phase C - System integration
-
-### Module 08 - Buildroot
-
-**Planned / advanced. Prerequisites: Modules 03, 04, and 06.**
-
-Learn Buildroot architecture and the available BBB board configuration;
-toolchain selection; kernel/U-Boot integration; rootfs customization; custom
-packages and overlays; SD/eMMC-compatible image generation; deployment/testing.
-Pin a Buildroot release before selecting configuration paths.
-
-**Milestone:** build a reproducible SD image with a custom application and
-explain why its boot layout is compatible with the selected board.
-
-### Module 09 - Yocto Project
-
-**Planned / advanced. Prerequisites: Modules 03, 05, and 08.**
-
-Learn OpenEmbedded, BitBake, recipes, layers, `MACHINE`, `DISTRO`, image/kernel
-recipes, Device Tree integration, custom applications, and a custom layer.
-Select mutually compatible releases/layers before building a BBB image.
-Plan shared downloads and sstate caches on the on-demand Ryzen server.
-
-**Milestone:** build and boot a pinned image with an original layer, keep
-machine policy separate from distro policy, and explain cache reuse.
-
-### Module 10 - BSP development
-
-**Planned / advanced. Prerequisites: Modules 07, 08, and 09.**
-
-Integrate bootloader, kernel configuration, Device Tree, hardware initialization,
-drivers, root filesystem, bring-up logs, and image deployment. Add production
-concerns: update/recovery strategy, credentials, licensing, reproducibility,
-manufacturing variation, and maintenance.
-
-**Milestone:** deliver a versioned board support package with a documented
-recovery path and a repeatable acceptance checklist.
-
-### Module 11 - Debugging and profiling
-
-**Planned / advanced consolidation. Prerequisite: Module 10; early tools appear
-in Modules 00, 03, and 06.**
-
-Use UART, GDB/gdbserver, strace, perf, ftrace, kernel logs, crash diagnostics,
-memory/CPU profiling, and boot-time analysis. Check kernel/tool support and
-measurement overhead before interpreting traces.
-
-**Milestone:** reproduce one fault and one performance bottleneck, record a
-baseline, apply a small fix, and demonstrate a measured improvement.
-
-## Suggested order and references
-
-Complete 00, then 01; 02 and 03 can proceed independently. Advance to boot,
-Device Tree, and kernel work before drivers and image integration. Never change
-the only bootable media while learning a new boot stage.
-
-Reference starting points:
 [Linux kernel documentation](https://docs.kernel.org/),
+[QEMU documentation](https://www.qemu.org/docs/master/),
 [TI AM335x](https://www.ti.com/product/AM3358),
 [Buildroot manual](https://buildroot.org/downloads/manual/manual.html),
 [Yocto documentation](https://docs.yoctoproject.org/).
 
-**Next milestone:** physically verify Module 00 with revision/image/kernel
-evidence, then implement the first Module 01 lesson using the standard template.
+## Next milestone
+
+Candidates: boot a pinned custom kernel in QEMU (`kernel-01`), or the Linux boot
+process on QEMU (`boot-01`). Physically verifying the BeagleBone Black lessons
+remains open and independent.

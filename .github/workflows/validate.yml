@@ -25,9 +25,13 @@ jobs:
         run: |
           shellcheck labs/00-getting-started/led-blink/blink.sh \
             labs/00-getting-started/network-diagnostics/diagnose.sh \
-            scripts/target/board-info.sh
+            scripts/target/board-info.sh \
+            scripts/host/qemu-x86_64.sh \
+            platforms/qemu/make-initramfs.sh
           bash -n labs/00-getting-started/led-blink/blink.sh
           bash -n labs/00-getting-started/network-diagnostics/diagnose.sh
           bash -n scripts/target/board-info.sh
+          bash -n scripts/host/qemu-x86_64.sh
+          bash -n platforms/qemu/make-initramfs.sh
       - run: make -C labs/00-getting-started/led-blink
       - run: python -m unittest discover -s tests -v

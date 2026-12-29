@@ -1,3 +1,15 @@
+---
+id: bbb-00-06
+title: Ethernet configuration
+domain: F
+status: ready
+difficulty: intermediate
+prerequisites: [bbb-00-02]
+platforms: [bbb]
+validation:
+  bbb: not-tested
+---
+
 # Lesson 06 - Ethernet configuration
 
 ## Overview

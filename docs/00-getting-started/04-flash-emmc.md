@@ -1,3 +1,15 @@
+---
+id: bbb-00-04
+title: Installing Linux into eMMC
+domain: F
+status: ready
+difficulty: intermediate
+prerequisites: [bbb-00-03]
+platforms: [bbb]
+validation:
+  bbb: not-tested
+---
+
 # Lesson 04 - Installing Linux into eMMC
 
 ## Overview

@@ -1,0 +1,94 @@
+# Topics that are planned but not yet written as lessons.
+# A topic leaves this file when its lesson exists with its own front matter.
+# Planned entries are scoped ideas, not implemented or tested labs.
+
+platforms = ["host", "qemu-x86_64", "qemu-arm64", "bbb"]
+
+[domains]
+A = "Foundations and virtual lab"
+B = "Boot process"
+C = "Kernel"
+D = "Device Tree and drivers"
+E = "Build systems and images"
+F = "Embedded platform tracks"
+G = "Debugging, performance, and production"
+
+[[topic]]
+id = "boot-01"
+title = "Linux boot process on QEMU"
+domain = "B"
+difficulty = "intermediate"
+platforms = ["qemu-x86_64"]
+prerequisites = ["foundations-06"]
+
+[[topic]]
+id = "kernel-01"
+title = "Build and boot a custom kernel in QEMU"
+domain = "C"
+difficulty = "intermediate"
+platforms = ["qemu-x86_64"]
+prerequisites = ["foundations-06"]
+
+[[topic]]
+id = "kernel-02"
+title = "Kernel modules and Kbuild"
+domain = "C"
+difficulty = "advanced"
+platforms = ["qemu-x86_64"]
+prerequisites = ["kernel-01"]
+
+[[topic]]
+id = "drivers-01"
+title = "Device Tree and platform drivers (QEMU ARM64)"
+domain = "D"
+difficulty = "advanced"
+platforms = ["qemu-arm64"]
+prerequisites = ["kernel-02", "boot-01"]
+
+[[topic]]
+id = "build-01"
+title = "Buildroot: a minimal image for QEMU"
+domain = "E"
+difficulty = "intermediate"
+platforms = ["qemu-x86_64", "bbb"]
+prerequisites = ["kernel-01"]
+
+[[topic]]
+id = "build-02"
+title = "Yocto Project fundamentals"
+domain = "E"
+difficulty = "advanced"
+platforms = ["qemu-x86_64", "bbb"]
+prerequisites = ["build-01"]
+
+[[topic]]
+id = "bbb-01"
+title = "BeagleBone Black: GPIO and peripherals"
+domain = "F"
+difficulty = "intermediate"
+platforms = ["bbb"]
+prerequisites = ["bbb-00-05"]
+
+[[topic]]
+id = "bbb-02"
+title = "BeagleBone Black: boot chain with U-Boot"
+domain = "F"
+difficulty = "advanced"
+platforms = ["bbb"]
+prerequisites = ["bbb-00-03", "boot-01"]
+
+[[topic]]
+id = "debug-01"
+title = "Debugging the kernel with GDB and QEMU"
+domain = "G"
+difficulty = "advanced"
+platforms = ["qemu-x86_64"]
+prerequisites = ["kernel-01"]
+
+[[topic]]
+id = "debug-02"
+title = "Tracing and profiling with perf and ftrace"
+domain = "G"
+difficulty = "advanced"
+platforms = ["qemu-x86_64", "host"]
+prerequisites = ["foundations-03"]

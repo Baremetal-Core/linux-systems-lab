@@ -1,3 +1,15 @@
+---
+id: bbb-00-03
+title: Booting Linux from microSD
+domain: F
+status: ready
+difficulty: intermediate
+prerequisites: [bbb-00-01]
+platforms: [bbb]
+validation:
+  bbb: not-tested
+---
+
 # Lesson 03 - Booting Linux from microSD
 
 ## Overview

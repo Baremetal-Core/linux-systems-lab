@@ -1,3 +1,15 @@
+---
+id: bbb-00-02
+title: First boot from existing eMMC
+domain: F
+status: ready
+difficulty: beginner
+prerequisites: [bbb-00-01]
+platforms: [bbb]
+validation:
+  bbb: not-tested
+---
+
 # Lesson 02 - First boot from existing eMMC
 
 ## Overview

@@ -1,3 +1,15 @@
+---
+id: bbb-00-01
+title: Understanding BeagleBone Black
+domain: F
+status: ready
+difficulty: beginner
+prerequisites: []
+platforms: [bbb]
+validation:
+  bbb: not-tested
+---
+
 # Lesson 01 - Understanding BeagleBone Black
 
 ## Overview

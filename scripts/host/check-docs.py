@@ -8,6 +8,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import curriculum  # noqa: E402  (sibling module)
+
 
 class Page(HTMLParser):
     def __init__(self, text):
@@ -77,11 +80,13 @@ def main():
         "How It Works", "Verification", "Troubleshooting", "Exercises",
         "Key Takeaways", "Further Reading", "Lab Status",
     ]
-    for path in sorted((docs / "00-getting-started").glob("[0-9][0-9]-*.md")):
+    for path in sorted(docs.glob(curriculum.LESSON_GLOB)):
         headings = set(re.findall(r"^## (.+)$", path.read_text(), re.MULTILINE))
         for heading in sections:
             if heading not in headings:
                 errors.append(f"{path.relative_to(root)}: missing section {heading}")
+
+    errors.extend(curriculum.validate(root, docs))
 
     pages = {path.resolve(): Page(path.read_text()) for path in site.rglob("*.html")}
     if not pages:
@@ -123,7 +128,7 @@ def main():
         print("\n".join(errors), file=sys.stderr)
         return 1
     print(f"OK: {len(sources)} pages, navigation, source links/snippets, "
-          f"lesson sections, and {count} built links/assets/anchors")
+          f"lesson sections, lesson metadata/roadmap, and {count} built links/assets/anchors")
     print("External URLs and physical hardware are not tested by this check.")
     return 0
 

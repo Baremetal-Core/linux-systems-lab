@@ -1,3 +1,15 @@
+---
+id: bbb-00-08
+title: Manually assembling a microSD card
+domain: F
+status: ready
+difficulty: advanced
+prerequisites: [bbb-00-03]
+platforms: [bbb]
+validation:
+  bbb: not-tested
+---
+
 # Lesson 08 - Manually assembling a microSD card
 
 ## Overview
