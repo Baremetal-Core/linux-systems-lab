@@ -8,9 +8,10 @@ prerequisites: [foundations-04]
 platforms: [host, qemu-x86_64]
 validation:
   host: passed
-  qemu-x86_64: not-tested
+  qemu-x86_64: passed
 evidence:
   host: "2026-12-29, Linux 7.0.0-48-generic x86_64; ShellCheck 0.11.0 clean, initramfs build and --dry-run executed; QEMU not installed"
+  qemu-x86_64: "2026-12-30, QEMU 10.2.1 (TCG; /dev/kvm not accessible), host Linux 7.0.0-48-generic x86_64; guest kernel = Ubuntu linux-image-unsigned-7.0.0-48-generic 7.0.0-48.48 (bzImage sha256 af669224fdf6b40354f2d54ffa6f50bb56d2464aa73ae012b550e0b80c1fd4d3), BusyBox initramfs from make-initramfs.sh; details in Lab Status"
 ---
 
 # Lesson 05 - Setting up the experimentation environment
@@ -73,7 +74,7 @@ user-mode networking.
 4. At the guest prompt, run `uname -r`. Exit with **Ctrl-A**, then **X**.
 
 !!! success "Checkpoint"
-    Guest output includes `initramfs: minimal userspace running` followed by a
+    Guest output includes `initramfs: minimal userspace running as PID 1` followed by a
     shell prompt, and `uname -r` matches the kernel you supplied.
 
 ## How It Works
@@ -132,12 +133,20 @@ your terminal, and `-no-reboot` so a panic exits instead of looping.
 
 ## Lab Status
 
-**Mixed.** Recorded 2026-12-29 on Linux 7.0.0-48-generic x86_64:
+**Validated on the development host and in QEMU (not on hardware).**
+Recorded on Linux 7.0.0-48-generic x86_64:
 
 - *Validated on the development host:* ShellCheck 0.11.0 reported no issues for
   both scripts; `make-initramfs.sh` produced an initramfs listing `init` and the
   BusyBox applets; `qemu-x86_64.sh --dry-run` printed the expected command with
   the TCG accelerator (`/dev/kvm` was not accessible).
-- ***Not tested:*** an actual QEMU boot. QEMU was not installed on the validation
-  host, so the guest output and Ctrl-A X behavior above are expected results
-  from documentation, not observations.
+- *Validated in QEMU (2026-12-30):* QEMU 10.2.1, TCG accelerator (the user was
+  not permitted to use `/dev/kvm`). Guest kernel: the Ubuntu
+  `linux-image-unsigned-7.0.0-48-generic` 7.0.0-48.48 package, fetched with
+  `apt download` and unpacked with `dpkg-deb -x` (no root); extracted `bzImage`
+  sha256 `af669224fdf6b40354f2d54ffa6f50bb56d2464aa73ae012b550e0b80c1fd4d3`.
+  The guest printed `initramfs: minimal userspace running as PID 1`, showed a
+  shell, and `uname -r` returned `7.0.0-48-generic`; `cat /proc/cmdline` returned
+  `console=ttyS0 panic=-1`. The guest was driven by scripted input and powered
+  off with `poweroff -f` (exit code 0).
+- ***Not tested:*** the interactive **Ctrl-A, X** exit, and KVM acceleration.

@@ -47,8 +47,8 @@ recorded evidence), `failed`, or `blocked`.
 | `foundations-02` | [Anatomy of a Linux computing system](01-foundations/02-anatomy-of-a-linux-system.md) | A | beginner | draft | host: not-tested |
 | `foundations-03` | [Hardware, kernel, and userspace boundaries](01-foundations/03-boundaries-syscalls.md) | A | beginner | draft | host: passed |
 | `foundations-04` | [Introduction to QEMU and virtual platforms](01-foundations/04-intro-qemu.md) | A | beginner | draft | host: not-applicable; qemu-x86_64: not-applicable |
-| `foundations-05` | [Setting up the experimentation environment](01-foundations/05-experimentation-environment.md) | A | beginner | draft | host: passed; qemu-x86_64: not-tested |
-| `foundations-06` | [Exploring a running Linux system](01-foundations/06-exploring-running-system.md) | A | beginner | draft | host: not-tested; qemu-x86_64: not-tested |
+| `foundations-05` | [Setting up the experimentation environment](01-foundations/05-experimentation-environment.md) | A | beginner | draft | host: passed; qemu-x86_64: passed |
+| `foundations-06` | [Exploring a running Linux system](01-foundations/06-exploring-running-system.md) | A | beginner | draft | host: not-tested; qemu-x86_64: passed |
 | `bbb-00-01` | [Understanding BeagleBone Black](00-getting-started/01-board-overview.md) | F | beginner | ready | bbb: not-tested |
 | `bbb-00-02` | [First boot from existing eMMC](00-getting-started/02-first-boot.md) | F | beginner | ready | bbb: not-tested |
 | `bbb-00-03` | [Booting Linux from microSD](00-getting-started/03-microsd-boot.md) | F | intermediate | ready | bbb: not-tested |

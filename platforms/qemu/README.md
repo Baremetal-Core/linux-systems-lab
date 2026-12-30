@@ -11,7 +11,8 @@ Support files for the virtual-lab lessons in `docs/01-foundations/`.
 
 This milestone does not ship or download a kernel image, so there is no checksum
 to publish. Use a kernel you may read (your own build or a distribution kernel
-copied from `/boot`) and record its checksum yourself:
+copied from `/boot`, or extracted without root from the distribution's
+`linux-image-unsigned-*` package via `apt download` and `dpkg-deb -x`) and record its checksum yourself:
 
 ```bash
 sha256sum ~/lab-artifacts/bzImage ~/lab-artifacts/initramfs.cpio.gz
@@ -23,5 +24,6 @@ it does not name.
 
 ## Status
 
-Scripts: ShellCheck clean and dry-run exercised on the development host.
-An actual QEMU boot has **not** been tested here.
+Scripts: ShellCheck clean; a QEMU 10.2.1 (TCG) boot of an Ubuntu 7.0.0-48
+kernel plus this initramfs was exercised on 2026-12-30 (see the Lesson 05 Lab
+Status). KVM acceleration and the interactive Ctrl-A X exit were not tested.

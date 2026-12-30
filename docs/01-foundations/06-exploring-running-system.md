@@ -8,7 +8,9 @@ prerequisites: [foundations-05, foundations-03]
 platforms: [host, qemu-x86_64]
 validation:
   host: not-tested
-  qemu-x86_64: not-tested
+  qemu-x86_64: passed
+evidence:
+  qemu-x86_64: "2026-12-30, QEMU 10.2.1 (TCG; /dev/kvm not accessible), host Linux 7.0.0-48-generic x86_64; guest kernel = Ubuntu linux-image-unsigned-7.0.0-48-generic 7.0.0-48.48 (bzImage sha256 af669224fdf6b40354f2d54ffa6f50bb56d2464aa73ae012b550e0b80c1fd4d3), BusyBox initramfs from make-initramfs.sh; details in Lab Status"
 ---
 
 # Lesson 06 - Exploring a running Linux system
@@ -84,17 +86,21 @@ without `--append`; nothing persists.
 `dmesg` reads the kernel ring buffer. `ps` and `lsmod` are applets that read
 `/proc` (`/proc/modules` for modules). `loglevel=` changes how verbose kernel
 messages are on the console, while `rdinit=` selects the first userspace program
-the kernel runs; a missing file makes the kernel panic because it has nothing
-to run as PID 1.
+the kernel runs. When `rdinit=` points to a missing file, the kernel does not
+simply complain about init: it falls back to mounting a normal root filesystem,
+finds none, and panics with *Unable to mount root fs*. Read the panic as "no
+usable userspace", not as a message about the specific file.
 
 ## Verification
 
-| Check | Expected (documentation-based; not yet observed in this repository) |
+| Check | Observed in the QEMU run (2026-12-30) |
 | --- | --- |
-| `cat /proc/cmdline` | Shows `console=ttyS0` and any `--append` text |
-| `ps` | Very few processes compared with the host |
-| `lsmod` | Empty or short; depends on the kernel's built-in drivers |
-| Bad `rdinit=` | Panic mentioning it could not run init |
+| `cat /proc/cmdline` | `console=ttyS0 panic=-1` (plus any `--append` text) |
+| `ps` | PID 1 is `/bin/sh`; the rest are kernel threads in brackets |
+| `lsmod` | Header only: no modules loaded |
+| `dmesg \| head -1` | `Linux version 7.0.0-48-generic ...`; `DMI: QEMU Standard PC (Q35 + ICH9, 2009)` appears early |
+| Bad `rdinit=/does-not-exist` | `Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)` |
+| `loglevel=7` | No visible change in this run; this kernel already prints boot messages |
 
 ## Troubleshooting
 
@@ -132,5 +138,10 @@ to run as PID 1.
 
 ## Lab Status
 
-**Documented, not tested.** Guest steps depend on an actual QEMU boot, which has
-not been run in this repository. Expected results come from documentation.
+**Validated in QEMU (not on hardware); host comparison not tested.** Recorded
+2026-12-30 with QEMU 10.2.1 (TCG), guest kernel Ubuntu `7.0.0-48-generic`
+(bzImage sha256 `af669224fdf6b40354f2d54ffa6f50bb56d2464aa73ae012b550e0b80c1fd4d3`)
+and the Lesson 05 initramfs. The guest commands in the verification table were
+run through scripted input. The `rdinit=` and `loglevel=` relaunches were run
+non-interactively with no input. The host-side comparison table was not
+filled in or run as part of this validation.
