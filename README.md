@@ -12,7 +12,7 @@ Black is the first supported hardware platform.
 ## What is ready
 
 Six **Foundations** lessons (draft) cover the Linux system model, system calls,
-and a QEMU environment. Host-side checks and one QEMU x86-64 boot (TCG,
+and a QEMU environment. Host-side checks and one QEMU x86-64 boot (TCG and KVM,
 scripted) were run; there is **no hardware verification**. The **BeagleBone Black track** has eight lessons that cover hardware, existing eMMC boot, microSD boot,
 careful eMMC installation, LEDs, Ethernet, SSH, and optional manual microSD
 assembly with Buildroot artifacts. Bash/C LED examples and

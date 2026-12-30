@@ -21,4 +21,4 @@ the evidence.
 Lesson 03 host commands, the Lesson 05 scripts, and a QEMU x86-64 boot
 (Lessons 05-06, TCG, scripted input) were exercised on a development host on
 2026-12-30. This is VM evidence only: **nothing here is hardware verification.**
-The interactive Ctrl-A X exit and KVM acceleration were not tested.
+The boot was repeated under KVM. The interactive Ctrl-A X exit was not tested.

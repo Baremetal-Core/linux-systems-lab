@@ -26,4 +26,4 @@ it does not name.
 
 Scripts: ShellCheck clean; a QEMU 10.2.1 (TCG) boot of an Ubuntu 7.0.0-48
 kernel plus this initramfs was exercised on 2026-12-30 (see the Lesson 05 Lab
-Status). KVM acceleration and the interactive Ctrl-A X exit were not tested.
+Status). The boot was repeated with KVM acceleration. The interactive Ctrl-A X exit was not tested.

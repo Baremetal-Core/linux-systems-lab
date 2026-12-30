@@ -11,7 +11,7 @@ validation:
   qemu-x86_64: passed
 evidence:
   host: "2026-12-29, Linux 7.0.0-48-generic x86_64; ShellCheck 0.11.0 clean, initramfs build and --dry-run executed; QEMU not installed"
-  qemu-x86_64: "2026-12-30, QEMU 10.2.1 (TCG; /dev/kvm not accessible), host Linux 7.0.0-48-generic x86_64; guest kernel = Ubuntu linux-image-unsigned-7.0.0-48-generic 7.0.0-48.48 (bzImage sha256 af669224fdf6b40354f2d54ffa6f50bb56d2464aa73ae012b550e0b80c1fd4d3), BusyBox initramfs from make-initramfs.sh; details in Lab Status"
+  qemu-x86_64: "2026-12-30, QEMU 10.2.1 (first TCG, then KVM after joining the kvm group), host Linux 7.0.0-48-generic x86_64; guest kernel = Ubuntu linux-image-unsigned-7.0.0-48-generic 7.0.0-48.48 (bzImage sha256 af669224fdf6b40354f2d54ffa6f50bb56d2464aa73ae012b550e0b80c1fd4d3), BusyBox initramfs from make-initramfs.sh; details in Lab Status"
 ---
 
 # Lesson 05 - Setting up the experimentation environment
@@ -101,8 +101,18 @@ your terminal, and `-no-reboot` so a panic exits instead of looping.
 | `Not a readable file` | Kernel is root-only | Copy a kernel you may read; never run QEMU as root to work around it |
 | No output after QEMU starts | Missing `console=ttyS0` or wrong kernel | Use the script, not a hand-typed command |
 | `Kernel panic ... no init` | Initramfs not found or bad | Rebuild it; check `zcat ... \| cpio -t` shows `init` |
-| Very slow boot | TCG fallback | Normal without KVM; wait |
+| Very slow boot | TCG fallback (`Accelerator: tcg`) | Normal without KVM; to enable it see below |
 | Terminal seems stuck | Guest owns the console | Ctrl-A then X |
+
+### Enabling KVM
+
+`/dev/kvm` is normally `root:kvm` with mode `660`. Check
+`ls -l /dev/kvm` and `id -nG`; if `kvm` is missing from your groups, run
+`sudo usermod -aG kvm "$USER"`, then start a new login session (or `newgrp kvm`)
+and verify with `test -r /dev/kvm -a -w /dev/kvm && echo usable`. The
+`--dry-run` output should then say `Accelerator: kvm`. Do not `chmod 666 /dev/kvm`
+or run QEMU as root. If `/dev/kvm` does not exist, the CPU or firmware lacks
+(or has disabled) virtualization, or nested virtualization is off.
 
 ## Exercises
 
@@ -149,4 +159,13 @@ Recorded on Linux 7.0.0-48-generic x86_64:
   shell, and `uname -r` returned `7.0.0-48-generic`; `cat /proc/cmdline` returned
   `console=ttyS0 panic=-1`. The guest was driven by scripted input and powered
   off with `poweroff -f` (exit code 0).
-- ***Not tested:*** the interactive **Ctrl-A, X** exit, and KVM acceleration.
+- *Validated in QEMU under KVM (2026-12-30):* after the user was added to the
+  `kvm` group, the same `bzImage` and initramfs booted with
+  `Accelerator: kvm`. The guest log reported `Hypervisor detected: KVM` and
+  `kvm-clock`, `uname -r` returned `7.0.0-48-generic`, `/proc/cmdline` returned
+  `console=ttyS0 panic=-1`, `lsmod` was empty, and the run exited with code 0.
+  In guest-clock timestamps the kernel freed initmem (just before starting
+  `/init`) at about 0.67 s under KVM versus about 2.4 s under TCG; one run each,
+  so treat it as an illustration, not a benchmark. Scripted input and
+  `poweroff -f` again.
+- ***Not tested:*** the interactive **Ctrl-A, X** exit.
